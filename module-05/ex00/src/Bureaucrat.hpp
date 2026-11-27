@@ -7,11 +7,11 @@ class Bureaucrat
 {
 private:
     int grade;
-
-    const std::string name = "Elvis";
+    const std::string name;
 
 public:
     Bureaucrat();
+    Bureaucrat(const std::string name, int grade);
     Bureaucrat(Bureaucrat const &other);
     Bureaucrat &operator=(Bureaucrat const &other);
 
@@ -19,12 +19,12 @@ public:
 
     class GradeTooHighException : public std::exception
     {
-        const char *what() const noexcept override;
+        const char *what() const throw();
     };
 
     class GradeTooLowException : public std::exception
     {
-        const char *what() const noexcept override;
+        const char *what() const throw();
     };
 
     int getGrade();

@@ -1,32 +1,37 @@
 #include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat()
-{
-    this->grade = 150;
-    std::cout << "Bureaucrat " << this->name << " created" << std::endl;
-}
+Bureaucrat::Bureaucrat() : grade(150), name("Elvis") {}
 
-Bureaucrat::Bureaucrat(Bureaucrat const &other)
+Bureaucrat::Bureaucrat(const std::string name, int grade) : grade(grade), name(name)
 {
-    std::cout << "Bureaucrat " << other.name << " copied with constructor" << std::endl;
-
-    if (this != &other)
+    if (grade < 1)
     {
-        this->grade = other.grade;
+        throw new Bureaucrat::GradeTooHighException();
+    }
+
+    if (grade > 150)
+    {
+        throw new Bureaucrat::GradeTooLowException();
     }
 }
 
-Bureaucrat::~Bureaucrat()
+Bureaucrat::Bureaucrat(Bureaucrat const &other) : grade(other.grade), name(other.name) {}
+
+Bureaucrat &Bureaucrat::operator=(Bureaucrat const &other)
 {
-    std::cout << "Bureaucrat " << this->name << " destroyed" << std::endl;
+    *this = other;
+
+    return *this;
 }
 
-const char *Bureaucrat::GradeTooHighException::what() const noexcept
+Bureaucrat::~Bureaucrat() {}
+
+const char *Bureaucrat::GradeTooHighException::what() const throw()
 {
     return "The grade is too hight";
 }
 
-const char *Bureaucrat::GradeTooLowException::what() const noexcept
+const char *Bureaucrat::GradeTooLowException::what() const throw()
 {
     return "The grade is too low";
 }

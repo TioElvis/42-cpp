@@ -2,5 +2,14 @@
 
 int main()
 {
-    Bureaucrat bureaucrat = Bureaucrat();
+    try
+    {
+        Bureaucrat bureaucrat = Bureaucrat("Elvis", 151);
+    }
+    catch (const std::exception &e)
+    {
+        std::cerr << e.what() << '\n';
+    }
+
+    return 0;
 }
