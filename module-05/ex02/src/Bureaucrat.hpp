@@ -41,7 +41,6 @@ public:
     void decrement();
 
     void signForm(AForm &form);
-
     void executeForm(AForm const &form) const;
 };
 

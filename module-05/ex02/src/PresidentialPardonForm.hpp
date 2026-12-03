@@ -9,8 +9,6 @@ class PresidentialPardonForm : public AForm
 private:
     const std::string target;
 
-    void f() const;
-
 public:
     PresidentialPardonForm();
     PresidentialPardonForm(const PresidentialPardonForm &other);
@@ -20,7 +18,7 @@ public:
 
     PresidentialPardonForm(const std::string &target);
 
-    void execute(Bureaucrat const &executor) const;
+    void f() const;
 };
 
 #endif

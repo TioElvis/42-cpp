@@ -35,6 +35,11 @@ const char *AForm::GradeTooLowException::what() const throw()
     return "The grade is too low";
 }
 
+const char *AForm::FormNotSignedException::what() const throw()
+{
+    return "Form is not signed";
+}
+
 const std::string AForm::getName() const
 {
     return this->name;
@@ -67,7 +72,17 @@ void AForm::beSigned(Bureaucrat &bureaucrat)
 
 void AForm::execute(Bureaucrat const &executor) const
 {
-    (void)executor;
+    if (!getIsSigned())
+    {
+        throw AForm::FormNotSignedException();
+    }
+
+    if (executor.getGrade() > getMinExec())
+    {
+        throw AForm::GradeTooLowException();
+    }
+
+    f();
 }
 
 std::ostream &operator<<(std::ostream &out, const AForm &e)

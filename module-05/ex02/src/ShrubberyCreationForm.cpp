@@ -1,36 +1,29 @@
 #include "Bureaucrat.hpp"
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 25, 5)
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137)
 {
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other) : target(other.target) {}
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other) : AForm(other), target(other.target) {}
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other)
 {
+    if (this != &other)
+    {
+        AForm::operator=(other);
+    }
+
     return *this;
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm() {}
 
-ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target) : target(target)
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target) : AForm("ShrubberyCreationForm", 145, 137), target(target)
 {
-}
-
-void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
-{
-    if (!this->getIsSigned())
-    {
-    }
-
-    if (executor.getGrade() > this->getMinExec())
-    {
-    }
-
-    this->f();
 }
 
 void ShrubberyCreationForm::f() const
 {
+    std::cout << "A\n";
 }

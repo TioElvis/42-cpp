@@ -21,6 +21,7 @@ OBJS_DIR	=	objs
 FILES	=	main.cpp \
 			./src/AForm.cpp \
 			./src/Bureaucrat.cpp \
+			./src/PresidentialPardonForm.cpp \
 			./src/RobotomyRequestForm.cpp \
 			./src/ShrubberyCreationForm.cpp \
 			

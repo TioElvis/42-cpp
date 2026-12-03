@@ -9,8 +9,6 @@ class ShrubberyCreationForm : public AForm
 private:
     const std::string target;
 
-    void f() const;
-
 public:
     ShrubberyCreationForm();
     ShrubberyCreationForm(const ShrubberyCreationForm &other);
@@ -20,7 +18,7 @@ public:
 
     ShrubberyCreationForm(const std::string &target);
 
-    void execute(Bureaucrat const &executor) const;
+    void f() const;
 };
 
 #endif

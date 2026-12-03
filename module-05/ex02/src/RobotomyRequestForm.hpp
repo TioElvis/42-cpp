@@ -9,8 +9,6 @@ class RobotomyRequestForm : public AForm
 private:
     const std::string target;
 
-    void f() const;
-
 public:
     RobotomyRequestForm();
     RobotomyRequestForm(const RobotomyRequestForm &other);
@@ -20,7 +18,7 @@ public:
 
     RobotomyRequestForm(const std::string &target);
 
-    void execute(Bureaucrat const &executor) const;
+    void f() const;
 };
 
 #endif

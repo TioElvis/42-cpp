@@ -1,37 +1,29 @@
 #include "Bureaucrat.hpp"
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm", 145, 137)
+PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm", 25, 5)
 {
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other) : target(other.target) {}
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other) : AForm(other), target(other.target) {}
 
 PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other)
 {
+    if (this != &other)
+    {
+        AForm::operator=(other);
+    }
+
     return *this;
 }
 
 PresidentialPardonForm::~PresidentialPardonForm() {}
 
-PresidentialPardonForm::PresidentialPardonForm(const std::string &target) : target(target)
+PresidentialPardonForm::PresidentialPardonForm(const std::string &target) : AForm("PresidentialPardonForm", 25, 5), target(target)
 {
-}
-
-void PresidentialPardonForm::execute(Bureaucrat const &executor) const
-{
-    if (!this->getIsSigned())
-    {
-    }
-
-    if (executor.getGrade() > this->getMinExec())
-    {
-        throw AForm::GradeTooLowException();
-    }
-
-    this->f();
 }
 
 void PresidentialPardonForm::f() const
 {
+    std::cout << "C\n";
 }
